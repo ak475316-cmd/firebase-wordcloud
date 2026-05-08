@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>即時文字雲</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-label="文字雲輸入">
+        <div>
+          <p class="eyebrow">Firebase Realtime</p>
+          <h1>即時文字雲</h1>
+          <p class="subcopy">輸入一個關鍵字，全班裝置會同步看到雲朵變化。</p>
+        </div>
+
+        <form id="wordForm" class="word-form">
+          <label for="wordInput">關鍵字</label>
+          <div class="input-row">
+            <input id="wordInput" name="word" type="text" maxlength="24" autocomplete="off" placeholder="例如：AI、合作、提問" required>
+            <button type="submit">送出</button>
+          </div>
+        </form>
+
+        <div class="stats" aria-label="統計">
+          <div>
+            <span id="wordCount">0</span>
+            <small>不同關鍵字</small>
+          </div>
+          <div>
+            <span id="totalCount">0</span>
+            <small>總回應數</small>
+          </div>
+        </div>
+
+        <button id="clearButton" class="ghost-button" type="button">清除文字雲</button>
+        <p id="statusText" class="status-text" role="status">正在連接 Firebase...</p>
+      </section>
+
+      <section class="cloud-stage" aria-label="文字雲">
+        <div id="wordCloud" class="word-cloud">
+          <p class="empty-state">等待第一個關鍵字</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
