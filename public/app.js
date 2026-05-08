@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getFirestore,
   getDocs,
   increment,
   onSnapshot,
@@ -20,7 +21,6 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const { getFirestore } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
 const db = getFirestore(app);
 const wordsRef = collection(db, "wordcloud_words");
 
